@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Smart Irrigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#161F08; --bg2:#2D3D13; --olive:#938B28; --olive2:#B5AD3A;
+  --lime:#5B8E1F; --blue:#3B7FA8; --white:#FFFFFF; --body:#C8C2B7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--white);
+  font-family:"Nunito","Noto Sans Devanagari",system-ui,sans-serif;
+  font-size:17px; line-height:1.55;
+  background:
+    radial-gradient(circle at 85% 6%, rgba(91,142,31,.28), transparent 38%),
+    radial-gradient(circle at 4% 92%, rgba(91,142,31,.18), transparent 34%),
+    linear-gradient(115deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+button,.pill a,.cta,.card h2,.stat small,.stat b,.kicker,.brand,.vtitle,.btn{
+  font-family:"Poppins","Noto Sans Devanagari",system-ui,sans-serif;
+}
+
+/* Tall condensed headings (Latin). Hindi and Marathi switch to Devanagari bold. */
+.big,.thanks{font-family:"Bebas Neue","Noto Sans Devanagari",sans-serif;font-weight:400;letter-spacing:.01em}
+:root[lang="hi"] .big,:root[lang="mr"] .big,
+:root[lang="hi"] .thanks,:root[lang="mr"] .thanks{
+  font-family:"Noto Sans Devanagari",sans-serif;font-weight:700;letter-spacing:0;
+}
+
+/* ---------- Top bar: tagline with white underline, pill menu ---------- */
+.topbar{
+  max-width:1200px; margin:0 auto; padding:22px 20px 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  border-bottom:2px solid var(--white);
+}
+.brand{font-size:19px;font-weight:500}
+.pill{display:flex;gap:34px;border:2px solid var(--white);border-radius:999px;padding:9px 30px}
+.pill a{color:var(--white);text-decoration:none;font-size:17px;font-weight:500}
+.pill a:hover{color:var(--olive2)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:60px 20px 56px;max-width:1200px;margin:0 auto}
+.hero .blob{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 40% 35%, rgba(120,170,50,.5), rgba(60,95,20,.3));}
+.b1{width:560px;height:560px;left:50%;top:-140px;transform:translateX(-50%)}
+.b2{width:300px;height:300px;right:-70px;top:60px}
+.b3{width:240px;height:240px;left:-90px;bottom:-90px}
+.hero > *:not(.blob){position:relative;z-index:1}
+.kicker{font-size:clamp(18px,2.2vw,26px);margin:0 0 4px;font-weight:400}
+.big{font-size:clamp(44px,13vw,170px);line-height:.9;margin:0;color:var(--white)}
+.herosub{max-width:620px;margin:18px auto 0;color:var(--body);font-size:18px}
+.cta{
+  display:inline-block;margin-top:26px;padding:14px 38px;
+  border:2px solid var(--white);border-radius:999px;color:var(--white);
+  text-decoration:none;font-weight:700;font-size:18px;cursor:pointer;background:transparent;
+}
+.cta:hover{background:var(--white);color:var(--bg1)}
+.langs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.langs button{
+  font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer;
+  border:2px solid rgba(255,255,255,.75);background:transparent;color:var(--white);
+}
+.langs button.on{background:var(--white);color:var(--bg1);border-color:var(--white)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:10px 20px 40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.card{
+  position:relative;margin:18px 0;padding:22px;border-radius:22px;
+  border:2px solid var(--olive);
+  background:linear-gradient(180deg, rgba(35,48,14,.78), rgba(28,40,11,.6));
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.grid2 > .card{margin:0}
+.card h2{font-size:20px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.num{
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:28px;height:28px;border-radius:50%;background:var(--olive);color:var(--bg1);
+  font-size:14px;font-weight:700;
+}
+.small{font-size:14px;color:var(--body)}
+
+/* ---------- Buttons and choices ---------- */
+.btn{
+  font-weight:700;font-size:16px;color:var(--white);background:transparent;cursor:pointer;
+  border:2px solid var(--white);border-radius:999px;padding:12px 22px;
+}
+.btn:hover{background:var(--white);color:var(--bg1)}
+.btn.wide{width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{
+  font-family:"Poppins","Noto Sans Devanagari",sans-serif;font-weight:600;font-size:15px;line-height:1.3;
+  color:var(--white);background:rgba(0,0,0,.2);cursor:pointer;
+  border:2px solid rgba(147,139,40,.7);border-radius:16px;padding:12px 8px;min-height:84px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+}
+.choice:hover{border-color:var(--olive2)}
+.choice.on{background:var(--olive);color:var(--bg1);border-color:var(--olive2);box-shadow:0 0 0 3px rgba(181,173,58,.35)}
+.em{font-size:1.7rem}
+.num-in{
+  font:inherit;width:120px;padding:10px 12px;border-radius:12px;
+  border:2px solid var(--olive);background:rgba(0,0,0,.25);color:var(--white);
+}
+input[type=range]{width:100%;accent-color:var(--olive2);margin:8px 0}
+
+/* ---------- Sensor gauge ---------- */
+.gauge{height:20px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0 6px}
+.gauge-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--olive),var(--lime),var(--blue));transition:width .6s ease}
+.readout{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--body)}
+.readout b{color:var(--white);font-size:18px}
+
+/* ---------- Verdict ---------- */
+.verdict{border-radius:20px;padding:22px 16px;text-align:center;margin-bottom:12px;color:var(--white)}
+.vic{font-size:2.4rem}
+.vtitle{font-size:24px;font-weight:700;margin:6px 0 4px;line-height:1.25}
+.verdict p{margin:0;font-size:17px}
+.next{font-weight:700;margin-top:8px !important}
+.v-irr{background:linear-gradient(135deg,#6AA32A,#3F6A14)}
+.v-rain{background:linear-gradient(135deg,#3B7FA8,#22566F)}
+.v-wait{background:linear-gradient(135deg,#B5AD3A,#6E6820)}
+.why{background:rgba(0,0,0,.25);border-left:4px solid var(--olive2);padding:12px 14px;border-radius:12px;color:var(--body)}
+.why b{color:var(--white)}
+
+/* ---------- Stats and chart ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:rgba(0,0,0,.22);border:1px solid rgba(147,139,40,.5);border-radius:16px;padding:12px;text-align:center}
+.stat small{display:block;color:var(--body);font-size:13px}
+.stat b{display:block;font-size:26px;color:var(--white);margin:4px 0}
+.ok{color:#B8E68A}
+.bad{color:#FF9B9B}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:14px;color:var(--body)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding:10px 2px 0;border-bottom:2px solid rgba(255,255,255,.35);margin-top:8px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.pair{display:flex;align-items:flex-end;gap:4px;height:130px;width:100%;justify-content:center}
+.bar{width:38%;max-width:24px;border-radius:6px 6px 0 0;min-height:2px;position:relative}
+.bar.r{background:#8A8A8A}
+.bar.a{background:var(--olive2)}
+.bar span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.7rem;white-space:nowrap}
+.dlabel{font-size:.75rem;color:var(--body);margin-top:4px;text-align:center}
+
+/* ---------- Table ---------- */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid rgba(147,139,40,.35);text-align:left}
+th{color:var(--olive2);font-size:14px;font-weight:600}
+.act-irr{color:#9FD3F4;font-weight:700}
+.act-rain{color:#B8E68A;font-weight:700}
+.act-wait{color:var(--body)}
+.fc-sum{font-size:15px;margin:8px 0 0;color:var(--body)}
+.steps{padding-left:22px;color:var(--body)}
+.steps li{margin-bottom:8px}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:40px 0 10px}
+.thanks{font-size:clamp(70px,13vw,160px);line-height:.9;margin:0;color:var(--white)}
+.disc{color:var(--body);font-size:14px;max-width:680px;margin:18px auto 0}
+
+/* ---------- Phones ---------- */
+@media (max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .pill{gap:18px;padding:8px 18px}
+  .pill a{font-size:15px}
+  .brand{font-size:16px}
+}
+@media (max-width:560px){
+  .grid3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .choice{flex-direction:row;justify-content:flex-start;text-align:left;min-height:60px;padding:10px 12px}
+  .stats{grid-template-columns:1fr}
+  .b1{width:380px;height:380px}
+  th,td{font-size:13px;padding:7px 3px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ---------- Constants ---------- */
+const L_PER_MM = 4047;     // 1 mm of water over 1 acre = 4,047 litres
+const MAX_EVENT = 40;      // most water one irrigation can give, in mm (drip or furrow limit)
+const ROUTINE_MM = 30;     // routine farmer: 30 mm every 3 days, whatever the soil or rain
+const EFF_RAIN = 0.8;      // share of rain that reaches the roots
+const NAGPUR = { lat: 21.146, lon: 79.088 };
+
+const LANGS = { en: "English", hi: "हिन्दी", mr: "मराठी" };
+const LOCALE = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
+
+/* ---------- Soil, crop and stage data (demo values, check with KVK) ---------- */
+// fc = field capacity, wp = wilting point (volume fraction of water)
+const SOILS = {
+  black: { emoji: "⬛", fc: 0.40, wp: 0.20, name: { en: "Black cotton soil", hi: "काली मिट्टी", mr: "काळी माती" } },
+  loam:  { emoji: "🟤", fc: 0.30, wp: 0.14, name: { en: "Loamy soil", hi: "दोमट मिट्टी", mr: "दोमट माती" } },
+  sandy: { emoji: "🟨", fc: 0.16, wp: 0.07, name: { en: "Sandy soil", hi: "रेतीली मिट्टी", mr: "वाळूमय माती" } }
+};
+
+// zr = root depth (m), p = share of water the crop can use before stress, kc = crop coefficient by stage
+const CROPS = {
+  cotton:  { emoji: "🌿", zr: 0.9, p: 0.65, name: { en: "Cotton", hi: "कपास", mr: "कापूस" },
+             kc: { sown: 0.35, grow: 0.8, flower: 1.15, ripen: 0.7 } },
+  soybean: { emoji: "🫘", zr: 0.6, p: 0.5, name: { en: "Soybean", hi: "सोयाबीन", mr: "सोयाबीन" },
+             kc: { sown: 0.4, grow: 0.8, flower: 1.15, ripen: 0.5 } },
+  wheat:   { emoji: "🌾", zr: 0.8, p: 0.55, name: { en: "Wheat", hi: "गेहूं", mr: "गहू" },
+             kc: { sown: 0.4, grow: 0.8, flower: 1.15, ripen: 0.4 } }
+};
+
+const STAGES = {
+  sown:   { emoji: "🌱", name: { en: "Just sown", hi: "अभी बोया", mr: "नुकतीच पेरणी" } },
+  grow:   { emoji: "🌿", name: { en: "Growing", hi: "बढ़ रही है", mr: "वाढ होत आहे" } },
+  flower: { emoji: "🌸", name: { en: "Flowering", hi: "फूल आ रहे हैं", mr: "फुलोरा" } },
+  ripen:  { emoji: "🍂", name: { en: "Maturing", hi: "पक रही है", mr: "पक्व होत आहे" } }
+};
+
+const FEEL = [
+  { key: "moist", emoji: "💧" },
+  { key: "dry",   emoji: "🟨" },
+  { key: "vdry",  emoji: "🟫" }
+];
+
+// Demo 7-day weather, used when the real forecast is not available
+const DEMO = { et0: [3.8, 4.0, 4.2, 3.9, 4.1, 4.3, 4.0], rain: [0, 0, 6, 0, 0, 0, 12] };
+
+/* ---------- Text ---------- */
+const T = {
+  en: {
+    title: "AI Smart Irrigation",
+    tag: "Fresh Air, Green Fields, Pure Living",
+    navHome: "Home", navAbout: "About", navContact: "Contact",
+    kicker: "Save every drop. Protect every crop.",
+    heroBig: "SMART<br>IRRIGATION",
+    sub: "Soil sensor + weather forecast + AI scheduling. Save water, protect the crop.",
+    cta: "Explore Now",
+    s1: "Crop", s2: "Crop stage", s3: "Soil type", s4: "Field size", s5: "Soil moisture sensor",
+    s6: "Weather (7 days)", s7: "Today's AI decision", s8: "AI vs routine watering", s9: "7-day plan", s10: "How the AI works",
+    acres: "acres",
+    sensorNote: "In the field, an ESP32 with a soil-moisture sensor sends this reading automatically. Here it is simulated.",
+    simBtn: "Read sensor (ESP32 simulation)",
+    sensorLbl: "Soil water (% by volume)",
+    srcSim: "From sensor (simulated)", srcManual: "Entered by hand", srcFeel: "From how the soil feels",
+    usable: "Water the crop can use now",
+    feelTitle: "No sensor? Tap how the soil feels",
+    feel: { moist: "Not dry", dry: "Dry", vdry: "Very dry" },
+    fcBtn: "Get real forecast (my location)",
+    fcReal: "Real forecast loaded (Open-Meteo)", fcDemo: "Demo forecast (no internet)",
+    fcOk: "Forecast updated for your location.", fcFail: "Could not load forecast. Using demo forecast.",
+    fcSum: "7 days: rain (forecast) / crop need (model)",
+    vIrr: "Irrigate today", vRain: "Wait: rain will refill the soil", vWait: "Wait: soil has enough water",
+    give: "Give", mm: "mm", litres: "litres", nextIrr: "Next irrigation", nextNone: "No irrigation needed in the next 7 days",
+    why: "Why?",
+    whyIrr: (m, s) => `Soil is short of ${m} mm of water (safe limit ${s} mm). Irrigate now, before the crop shows stress.`,
+    whyRain: "Soil is getting dry, but forecast rain will refill it. No pump needed.",
+    whyWait: "The soil still has enough water for the coming days. Watering now would waste water.",
+    colDay: "Day", colRain: "Rain (mm)", colUse: "Crop use (mm)", colSoil: "Soil water left", colAct: "Action",
+    actIrr: "Irrigate", actRain: "Rain covers", actWait: "Wait",
+    routine: "Routine: 30 mm every 3 days", ai: "AI schedule",
+    saved: "Water saved", extra: "Extra water to protect crop", savedPct: "less water",
+    stressR: "Stress days: routine", stressA: "Stress days: AI",
+    noStress: "No crop stress. Yield is protected.", someStress: "Soil dried too much on some days. Irrigate earlier.",
+    how: [
+      "The sensor reads how wet the root zone is.",
+      "The forecast gives rain for 7 days. The model works out the crop's water use (ET₀).",
+      "The AI works out the soil's water every day (water balance).",
+      "The AI irrigates only when the soil reaches the safe limit and the next rain will not cover it. It gives only the amount needed."
+    ],
+    thanks: "THANK YOU",
+    disc: "Demo model with approximate values. Before real use, check the numbers with your KVK or the state agriculture department."
+  },
+  hi: {
+    title: "AI स्मार्ट सिंचाई",
+    tag: "ताज़ी हवा, हरे खेत, शुद्ध जीवन",
+    navHome: "होम", navAbout: "परिचय", navContact: "संपर्क",
+    kicker: "हर बूंद बचाएं, हर फसल बचाएं।",
+    heroBig: "स्मार्ट<br>सिंचाई",
+    sub: "मिट्टी सेंसर + मौसम पूर्वानुमान + AI योजना। पानी बचाएं, फसल सुरक्षित रखें।",
+    cta: "शुरू करें",
+    s1: "फसल", s2: "फसल की अवस्था", s3: "मिट्टी का प्रकार", s4: "खेत का आकार", s5: "मिट्टी नमी सेंसर",
+    s6: "मौसम (7 दिन)", s7: "आज का AI फैसला", s8: "AI बनाम रोज़ की सिंचाई", s9: "7 दिन की योजना", s10: "AI कैसे काम करता है",
+    acres: "एकड़",
+    sensorNote: "खेत में ESP32 और मिट्टी सेंसर यही रीडिंग अपने आप भेजेगा। यहां यह सिमुलेशन है।",
+    simBtn: "सेंसर रीडिंग लें (ESP32 सिमुलेशन)",
+    sensorLbl: "मिट्टी में पानी (% आयतन)",
+    srcSim: "सेंसर से (सिमुलेशन)", srcManual: "हाथ से डाला", srcFeel: "मिट्टी छूकर अनुमान",
+    usable: "फसल अभी कितना पानी ले सकती है",
+    feelTitle: "सेंसर नहीं? मिट्टी कैसी लगती है, दबाएं",
+    feel: { moist: "सूखी नहीं", dry: "सूखी", vdry: "बहुत सूखी" },
+    fcBtn: "असली पूर्वानुमान लें (मेरी लोकेशन)",
+    fcReal: "असली पूर्वानुमान लोड हुआ (Open-Meteo)", fcDemo: "डेमो पूर्वानुमान (इंटरनेट नहीं)",
+    fcOk: "आपकी लोकेशन का पूर्वानुमान अपडेट हुआ।", fcFail: "पूर्वानुमान नहीं मिला। डेमो पूर्वानुमान चल रहा है।",
+    fcSum: "7 दिन: बारिश (पूर्वानुमान) / फसल की जरूरत (मॉडल)",
+    vIrr: "आज सिंचाई करें", vRain: "रुकें: बारिश मिट्टी भर देगी", vWait: "रुकें: मिट्टी में पर्याप्त पानी है",
+    give: "दें", mm: "मिमी", litres: "लीटर", nextIrr: "अगली सिंचाई", nextNone: "अगले 7 दिन सिंचाई की जरूरत नहीं",
+    why: "क्यों?",
+    whyIrr: (m, s) => `मिट्टी में ${m} मिमी पानी की कमी है (सुरक्षित सीमा ${s} मिमी)। फसल पर तनाव दिखने से पहले अभी सिंचाई करें।`,
+    whyRain: "मिट्टी सूख रही है, पर अनुमानित बारिश उसे भर देगी। पंप की जरूरत नहीं।",
+    whyWait: "आने वाले दिनों के लिए मिट्टी में अभी पर्याप्त पानी है। अभी पानी देने से पानी बर्बाद होगा।",
+    colDay: "दिन", colRain: "बारिश (मिमी)", colUse: "फसल उपयोग (मिमी)", colSoil: "मिट्टी में बचा पानी", colAct: "काम",
+    actIrr: "सिंचाई", actRain: "बारिश काफी", actWait: "रुकें",
+    routine: "रोज़ की आदत: हर 3 दिन 30 मिमी", ai: "AI योजना",
+    saved: "बचाया गया पानी", extra: "फसल बचाने के लिए अतिरिक्त पानी", savedPct: "कम पानी",
+    stressR: "तनाव के दिन: आदत", stressA: "तनाव के दिन: AI",
+    noStress: "फसल पर कोई तनाव नहीं। पैदावार सुरक्षित है।", someStress: "कुछ दिन मिट्टी बहुत सूखी रही। सिंचाई पहले करें।",
+    how: [
+      "सेंसर बताता है कि जड़ों के नीचे मिट्टी कितनी नम है।",
+      "पूर्वानुमान से अगले 7 दिन की बारिश मिलती है। मॉडल फसल की पानी की जरूरत (ET₀) निकालता है।",
+      "AI हर दिन मिट्टी में पानी का हिसाब लगाता है (जल संतुलन)।",
+      "AI तभी सिंचाई करता है जब मिट्टी सुरक्षित सीमा तक पहुंचे और अगली बारिश उसे न भरे। वह उतना ही पानी देता है जितना जरूरी हो।"
+    ],
+    thanks: "धन्यवाद",
+    disc: "यह डेमो मॉडल है, अनुमानित आंकड़ों के साथ। असली उपयोग से पहले KVK या राज्य कृषि विभाग से आंकड़े जांचें।"
+  },
+  mr: {
+    title: "AI स्मार्ट सिंचन",
+    tag: "ताजी हवा, हिरवी शेते, शुद्ध जीवन",
+    navHome: "मुख्यपृष्ठ", navAbout: "माहिती", navContact: "संपर्क",
+    kicker: "प्रत्येक थेंब वाचवा, प्रत्येक पीक वाचवा.",
+    heroBig: "स्मार्ट<br>सिंचन",
+    sub: "मातीतील सेन्सर + हवामान अंदाज + AI नियोजन. पाणी वाचवा, पीक सुरक्षित ठेवा.",
+    cta: "सुरू करा",
+    s1: "पीक", s2: "पिकाची अवस्था", s3: "जमिनीचा प्रकार", s4: "शेताचा आकार", s5: "मातीतील ओलावा सेन्सर",
+    s6: "हवामान (7 दिवस)", s7: "आजचा AI निर्णय", s8: "AI विरुद्ध नेहमीचे पाणी", s9: "7 दिवसांचे नियोजन", s10: "AI कसे काम करते",
+    acres: "एकर",
+    sensorNote: "शेतात ESP32 आणि मातीचा सेन्सर ही रीडिंग आपोआप पाठवेल. इथे हे सिम्युलेशन आहे.",
+    simBtn: "सेन्सर वाचन घ्या (ESP32 सिम्युलेशन)",
+    sensorLbl: "मातीतील पाणी (% आकारमान)",
+    srcSim: "सेन्सरकडून (सिम्युलेशन)", srcManual: "हाताने भरले", srcFeel: "माती कशी वाटते त्यावरून",
+    usable: "पीक आत्ता किती पाणी वापरू शकते",
+    feelTitle: "सेन्सर नाही? माती कशी वाटते ते दाबा",
+    feel: { moist: "कोरडी नाही", dry: "कोरडी", vdry: "खूप कोरडी" },
+    fcBtn: "खरा अंदाज घ्या (माझे ठिकाण)",
+    fcReal: "खरा अंदाज मिळाला (Open-Meteo)", fcDemo: "डेमो अंदाज (इंटरनेट नाही)",
+    fcOk: "तुमच्या ठिकाणाचा अंदाज अपडेट झाला.", fcFail: "अंदाज मिळाला नाही. डेमो अंदाज वापरत आहे.",
+    fcSum: "7 दिवस: पाऊस (अंदाज) / पिकाची गरज (मॉडेल)",
+    vIrr: "आज पाणी द्या", vRain: "थांबा: पाऊस जमीन भरेल", vWait: "थांबा: जमिनीत पुरेसे पाणी आहे",
+    give: "द्या", mm: "मिमी", litres: "लिटर", nextIrr: "पुढील पाणी", nextNone: "पुढील 7 दिवस पाण्याची गरज नाही",
+    why: "का?",
+    whyIrr: (m, s) => `जमिनीत ${m} मिमी पाण्याची कमतरता आहे (सुरक्षित मर्यादा ${s} मिमी). पिकावर ताण दिसण्यापूर्वी आता पाणी द्या.`,
+    whyRain: "जमीन कोरडी होत आहे, पण अंदाजित पाऊस ती भरेल. पंपाची गरज नाही.",
+    whyWait: "येणाऱ्या दिवसांसाठी जमिनीत अजून पुरेसे पाणी आहे. आता पाणी दिले तर पाणी वाया जाईल.",
+    colDay: "दिवस", colRain: "पाऊस (मिमी)", colUse: "पिकाचा वापर (मिमी)", colSoil: "जमिनीत उरलेले पाणी", colAct: "कृती",
+    actIrr: "पाणी द्या", actRain: "पाऊस पुरेसा", actWait: "थांबा",
+    routine: "नेहमीची पद्धत: दर 3 दिवसांनी 30 मिमी", ai: "AI नियोजन",
+    saved: "वाचवलेले पाणी", extra: "पीक वाचवण्यासाठी जास्त पाणी", savedPct: "कमी पाणी",
+    stressR: "ताणाचे दिवस: नेहमीची पद्धत", stressA: "ताणाचे दिवस: AI",
+    noStress: "पिकावर ताण नाही. उत्पादन सुरक्षित आहे.", someStress: "काही दिवस जमीन खूप कोरडी राहिली. पाणी आधी द्या.",
+    how: [
+      "सेन्सर सांगतो की मुळांच्या भागातील माती किती ओली आहे.",
+      "अंदाजावरून पुढील 7 दिवसांचा पाऊस मिळतो. मॉडेल पिकाची पाण्याची गरज (ET₀) काढतो.",
+      "AI दररोज मातीतील पाण्याचा हिशोब करतो (जल संतुलन).",
+      "AI फक्त तेव्हाच पाणी देतो जेव्हा माती सुरक्षित मर्यादेवर पोहोचते आणि पुढचा पाऊस ती भरणार नाही. तो गरजेइतकेच पाणी देतो."
+    ],
+    thanks: "धन्यवाद",
+    disc: "हा डेमो मॉडेल आहे, अंदाजे आकड्यांसह. प्रत्यक्ष वापरापूर्वी KVK किंवा राज्य कृषी विभागाकडून आकडे तपासा."
+  }
+};
+
+/* ---------- State ---------- */
+const state = {
+  lang: "en", crop: "cotton", stage: "grow", soil: "black", acres: 1,
+  feel: "dry", source: "feel", thetaPct: 0,
+  fc: DEMO, fcReal: false, fcNote: ""
+};
+
+/* ---------- Helpers ---------- */
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const fmt = n => Math.round(n).toLocaleString("en-IN");
+const soilOf = () => SOILS[state.soil];
+const cropOf = () => CROPS[state.crop];
+
+// Soil moisture (volume fraction) that matches a "how the soil feels" answer
+function feelTheta(key) {
+  const s = soilOf();
+  if (key === "moist") return s.fc - 0.02;
+  if (key === "vdry") return s.wp + 0.03;
+  return (s.fc + s.wp) / 2;
+}
+
+function dayName(i) {
+  const d = new Date();
+  d.setDate(d.getDate() + i);
+  return d.toLocaleDateString(LOCALE[state.lang], { weekday: "short", day: "numeric", month: "short" });
+}
+
+/* ---------- The AI scheduler (water balance + forecast check) ---------- */
+function params() {
+  const s = soilOf(), c = cropOf();
+  const taw = 1000 * (s.fc - s.wp) * c.zr;                              // water the root zone can hold (mm)
+  const raw = c.p * taw;                                                 // safe limit before crop stress (mm)
+  const dr0 = clamp(1000 * (s.fc - state.thetaPct / 100) * c.zr, 0, taw); // water missing right now (mm)
+  return { taw, raw, trigger: 0.8 * raw, target: 0.3 * raw, dr0, kc: c.kc[state.stage] };
+}
+
+function simulate(p) {
+  const days = [];
+  let drR = p.dr0, drA = p.dr0;
+
+  for (let i = 0; i < 7; i++) {
+    const rain = state.fc.rain[i];
+    const etc = p.kc * state.fc.et0[i];                    // crop water use today (mm)
+    const eff = EFF_RAIN * rain;                           // rain that reaches the roots
+    const nextEff = i < 6 ? EFF_RAIN * state.fc.rain[i + 1] : 0;
+
+    // Routine farmer: 30 mm on day 3 and day 6, whatever the soil and rain
+    drR = Math.max(0, drR + etc - eff);
+    let irrR = 0;
+    if (i === 2 || i === 5) {
+      irrR = ROUTINE_MM;
+      drR = Math.max(0, drR - irrR);
+    }
+
+    // AI: irrigate only when the soil reaches the trigger, and only if the next rain will not cover it
+    drA = Math.max(0, drA + etc - eff);
+    const pre = drA;
+    let irrA = 0, action = "wait";
+    if (drA >= p.trigger) {
+      if (nextEff >= drA - p.target) {
+        action = "rain";
+      } else {
+        irrA = Math.min(MAX_EVENT, drA - p.target);
+        drA = Math.max(0, drA - irrA);
+        action = "irrigate";
+      }
+    }
+
+    days.push({
+      rain, etc, eff, pre, irrR, irrA, action, drR, drA,
+      stressR: drR > p.raw,
+      stressA: drA > p.raw
+    });
+  }
+  return days;
+}
+
+function summary(days) {
+  const mmR = days.reduce((a, d) => a + d.irrR, 0);
+  const mmA = days.reduce((a, d) => a + d.irrA, 0);
+  return {
+    lR: mmR * L_PER_MM * state.acres,
+    lA: mmA * L_PER_MM * state.acres,
+    stressR: days.filter(d => d.stressR).length,
+    stressA: days.filter(d => d.stressA).length
+  };
+}
+
+function verdict(days, p, t) {
+  const d0 = days[0];
+  const ni = days.findIndex((d, i) => i > 0 && d.irrA > 0);
+  const next = ni > 0 ? `${t.nextIrr}: ${dayName(ni)} (${Math.round(days[ni].irrA)} ${t.mm})` : t.nextNone;
+
+  if (d0.action === "irrigate") {
+    return {
+      cls: "v-irr", big: "💧", title: t.vIrr, next,
+      sub: `${t.give}: <b>${Math.round(d0.irrA)} ${t.mm}</b> = <b>${fmt(d0.irrA * L_PER_MM * state.acres)}</b> ${t.litres}`,
+      why: t.whyIrr(Math.round(d0.pre), Math.round(p.raw))
+    };
+  }
+  if (d0.action === "rain") {
+    return { cls: "v-rain", big: "🌧️", title: t.vRain, sub: "", next, why: t.whyRain };
+  }
+  return { cls: "v-wait", big: "✋", title: t.vWait, sub: "", next, why: t.whyWait };
+}
+
+/* ---------- Weather (real forecast with fallback) ---------- */
+function getForecast(useMyLocation) {
+  const load = (lat, lon) => {
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+          `&daily=et0_fao_evapotranspiration,precipitation_sum&timezone=auto&forecast_days=7`)
+      .then(r => r.json())
+      .then(j => {
+        const et = j.daily.et0_fao_evapotranspiration.slice(0, 7);
+        const rn = j.daily.precipitation_sum.slice(0, 7);
+        state.fc = { et0: et.map(v => v ?? 4), rain: rn.map(v => v ?? 0) };
+        state.fcReal = true;
+        state.fcNote = useMyLocation ? "ok" : "";
+      })
+      .catch(() => {
+        state.fc = DEMO;
+        state.fcReal = false;
+        state.fcNote = useMyLocation ? "fail" : "";
+      })
+      .finally(render);
+  };
+
+  if (useMyLocation && navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => load(pos.coords.latitude.toFixed(3), pos.coords.longitude.toFixed(3)),
+      () => load(NAGPUR.lat, NAGPUR.lon),
+      { timeout: 8000 }
+    );
+  } else {
+    load(NAGPUR.lat, NAGPUR.lon);
+  }
+}
+
+/* ---------- Actions (called from buttons) ---------- */
+function setLang(l) { state.lang = l; render(); }
+function setCrop(k) { state.crop = k; render(); }
+function setStage(k) { state.stage = k; render(); }
+function setSoil(k) {
+  state.soil = k;
+  if (state.source === "feel") state.thetaPct = feelTheta(state.feel) * 100;
+  render();
+}
+function setFeel(k) {
+  state.feel = k;
+  state.source = "feel";
+  state.thetaPct = feelTheta(k) * 100;
+  render();
+}
+function setTheta(v) {
+  state.thetaPct = parseFloat(v);
+  state.source = "manual";
+  render();
+}
+function setAcres(v) { state.acres = clamp(parseFloat(v) || 1, 0.1, 500); render(); }
+function simSensor() {
+  // Simulates the ESP32 sensor: a reading between wilting point and field capacity
+  const s = soilOf();
+  const frac = 0.25 + 0.6 * Math.random();
+  state.thetaPct = Math.round((s.wp + (s.fc - s.wp) * frac) * 1000) / 10;
+  state.source = "sim";
+  render();
+}
+
+/* ---------- Screen ---------- */
+function render() {
+  const t = T[state.lang];
+  const p = params();
+  const s = soilOf();
+  const days = simulate(p);
+  const sum = summary(days);
+  const v = verdict(days, p, t);
+
+  const th = state.thetaPct / 100;
+  const usable = clamp(((th - s.wp) / (s.fc - s.wp)) * 100, 0, 100);
+  const srcLabel = state.source === "sim" ? t.srcSim : state.source === "manual" ? t.srcManual : t.srcFeel;
+  const sumRain = state.fc.rain.reduce((a, b) => a + b, 0);
+  const sumNeed = days.reduce((a, d) => a + d.etc, 0);
+  const saved = sum.lR - sum.lA;
+  const pct = sum.lR > 0 ? Math.round((saved / sum.lR) * 100) : 0;
+  const fcStatus = state.fcNote === "fail" ? t.fcFail
+                 : state.fcNote === "ok" ? t.fcOk
+                 : state.fcReal ? t.fcReal : t.fcDemo;
+  const maxMM = Math.max(1, ...days.map(d => Math.max(d.irrR, d.irrA)));
+
+  const langBtns = Object.keys(LANGS).map(l =>
+    `<button class="${l === state.lang ? "on" : ""}" onclick="setLang('${l}')">${LANGS[l]}</button>`).join("");
+
+  const cropBtns = Object.keys(CROPS).map(k =>
+    `<button class="choice ${k === state.crop ? "on" : ""}" onclick="setCrop('${k}')">
+       <span class="em">${CROPS[k].emoji}</span>${CROPS[k].name[state.lang]}</button>`).join("");
+
+  const stageBtns = Object.keys(STAGES).map(k =>
+    `<button class="choice ${k === state.stage ? "on" : ""}" onclick="setStage('${k}')">
+       <span class="em">${STAGES[k].emoji}</span>${STAGES[k].name[state.lang]}</button>`).join("");
+
+  const soilBtns = Object.keys(SOILS).map(k =>
+    `<button class="choice ${k === state.soil ? "on" : ""}" onclick="setSoil('${k}')">
+       <span class="em">${SOILS[k].emoji}</span>${SOILS[k].name[state.lang]}</button>`).join("");
+
+  const feelBtns = FEEL.map(f =>
+    `<button class="choice ${state.source === "feel" && state.feel === f.key ? "on" : ""}" onclick="setFeel('${f.key}')">
+       <span class="em">${f.emoji}</span>${t.feel[f.key]}</button>`).join("");
+
+  const bars = days.map((d, i) => `
+    <div class="day">
+      <div class="pair">
+        <div class="bar r" style="height:${Math.round((d.irrR / maxMM) * 120)}px">${d.irrR > 0 ? `<span>${Math.round(d.irrR)}</span>` : ""}</div>
+        <div class="bar a" style="height:${Math.round((d.irrA / maxMM) * 120)}px">${d.irrA > 0 ? `<span>${Math.round(d.irrA)}</span>` : ""}</div>
+      </div>
+      <div class="dlabel">${dayName(i)}</div>
+    </div>`).join("");
+
+  const rows = days.map((d, i) => {
+    const left = clamp(Math.round(((p.taw - d.drA) / p.taw) * 100), 0, 100);
+    const act = d.action === "irrigate"
+      ? `<span class="act-irr">💧 ${t.actIrr} ${Math.round(d.irrA)} ${t.mm}</span>`
+      : d.action === "rain"
+        ? `<span class="act-rain">🌧️ ${t.actRain}</span>`
+        : `<span class="act-wait">✋ ${t.actWait}</span>`;
+    return `<tr>
+      <td>${dayName(i)}</td>
+      <td>${d.rain.toFixed(0)}</td>
+      <td>${d.etc.toFixed(1)}</td>
+      <td class="${d.stressA ? "bad" : ""}">${left}%</td>
+      <td>${act}</td>
+    </tr>`;
+  }).join("");
+
+  document.title = t.title;
+  document.documentElement.lang = state.lang;
+
+  document.getElementById("app").innerHTML = `
+    <div class="topbar">
+      <div class="brand">${t.tag}</div>
+      <nav class="pill">
+        <a href="#top">${t.navHome}</a>
+        <a href="#how">${t.navAbout}</a>
+        <a href="#footer">${t.navContact}</a>
+      </nav>
+    </div>
+
+    <section class="hero" id="top">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <p class="kicker">${t.kicker}</p>
+      <h1 class="big">${t.heroBig}</h1>
+      <p class="herosub">${t.sub}</p>
+      <a class="cta" href="#inputs">${t.cta}</a>
+      <div class="langs">${langBtns}</div>
+    </section>
+
+    <div class="wrap">
+
+      <div class="grid2" id="inputs">
+        <div class="card"><h2><span class="num">1</span>${t.s1}</h2>
+          <div class="grid3">${cropBtns}</div>
+        </div>
+        <div class="card"><h2><span class="num">2</span>${t.s2}</h2>
+          <div class="g2">${stageBtns}</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h2><span class="num">3</span>${t.s3}</h2>
+          <div class="grid3">${soilBtns}</div>
+          <p class="small" style="margin-top:16px">${t.s4}</p>
+          <input type="number" class="num-in" min="0.1" step="0.1" value="${state.acres}" onchange="setAcres(this.value)"> ${t.acres}
+        </div>
+
+        <div class="card"><h2><span class="num">4</span>${t.s5}</h2>
+          <p class="small">${t.sensorNote}</p>
+          <button class="btn wide" onclick="simSensor()">${t.simBtn}</button>
+          <p class="small" style="margin-top:12px">${t.sensorLbl}: <b>${state.thetaPct.toFixed(1)}%</b> · ${srcLabel}</p>
+          <input type="range" min="5" max="45" step="0.5" value="${state.thetaPct.toFixed(1)}" onchange="setTheta(this.value)">
+          <div class="gauge"><div class="gauge-fill" style="width:${usable.toFixed(0)}%"></div></div>
+          <div class="readout"><span>${t.usable}</span><b>${Math.round(usable)}%</b></div>
+          <p class="small" style="margin-top:14px">${t.feelTitle}</p>
+          <div class="grid3">${feelBtns}</div>
+        </div>
+      </div>
+
+      <div class="card"><h2><span class="num">5</span>${t.s6}</h2>
+        <button class="btn wide" onclick="getForecast(true)">${t.fcBtn}</button>
+        <p class="small" style="margin-top:10px">${fcStatus}</p>
+        <p class="fc-sum">${t.fcSum}: 🌧️ ${sumRain.toFixed(0)} ${t.mm} · 💧 ${sumNeed.toFixed(0)} ${t.mm}</p>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h2><span class="num">6</span>${t.s7}</h2>
+          <div class="verdict ${v.cls}">
+            <div class="vic">${v.big}</div>
+            <div class="vtitle">${v.title}</div>
+            ${v.sub ? `<p>${v.sub}</p>` : ""}
+            <p class="next">${v.next}</p>
+          </div>
+          <div class="why"><b>${t.why}</b> ${v.why}</div>
+        </div>
+
+        <div class="card"><h2><span class="num">7</span>${t.s8}</h2>
+          <div class="stats">
+            <div class="stat"><small>${t.routine}</small><b>${fmt(sum.lR)}</b><small>${t.litres}</small></div>
+            <div class="stat"><small>${t.ai}</small><b>${fmt(sum.lA)}</b><small>${t.litres}</small></div>
+            <div class="stat"><small>${saved >= 0 ? t.saved : t.extra}</small><b>${fmt(Math.abs(saved))}</b><small>${saved >= 0 ? pct + "% " + t.savedPct : t.litres}</small></div>
+            <div class="stat"><small>${t.stressR} / ${t.stressA}</small><b class="${sum.stressA ? "bad" : "ok"}">${sum.stressR} / ${sum.stressA}</b></div>
+          </div>
+          <p style="font-weight:700;margin-top:12px" class="${sum.stressA ? "bad" : "ok"}">${sum.stressA ? t.someStress : t.noStress}</p>
+          <div class="legend">
+            <span><i class="sw" style="background:#8A8A8A"></i>${t.routine}</span>
+            <span><i class="sw" style="background:#B5AD3A"></i>${t.ai}</span>
+          </div>
+          <div class="chart">${bars}</div>
+        </div>
+      </div>
+
+      <div class="card"><h2><span class="num">8</span>${t.s9}</h2>
+        <table>
+          <thead><tr><th>${t.colDay}</th><th>${t.colRain}</th><th>${t.colUse}</th><th>${t.colSoil}</th><th>${t.colAct}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+
+      <div class="card" id="how"><h2><span class="num">9</span>${t.s10}</h2>
+        <ol class="steps">${t.how.map(x => `<li>${x}</li>`).join("")}</ol>
+      </div>
+
+      <footer id="footer">
+        <p class="thanks">${t.thanks}</p>
+        <p class="disc">${t.disc}</p>
+      </footer>
+    </div>`;
+}
+
+/* ---------- Start ---------- */
+state.thetaPct = feelTheta("dry") * 100;
+render();
+getForecast(false);
+</script>
+</body>
+</html>
